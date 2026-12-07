@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Store</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>My Store</h1>
+    <input type="search" id="search" placeholder="Search products...">
+    <button id="cartBtn">Cart (<span id="cartCount">0</span>)</button>
+    <a href="admin.html">Admin</a>
+  </header>
+
+  <main>
+    <div class="filters" id="filters"></div>
+    <section class="product-grid" id="products"></section>
+  </main>
+
+  <aside class="cart" id="cart" aria-hidden="true">
+    <div class="cart-top">
+      <h2>Your Cart</h2>
+      <button id="closeCart">&times;</button>
+    </div>
+    <ul id="cartItems"></ul>
+    <p class="total">Total: <strong id="cartTotal">₦0.00</strong></p>
+    <button class="checkout" id="checkout">Checkout</button>
+  </aside>
+
+  <!-- Bank transfer checkout -->
+  <dialog id="payDialog">
+    <form id="payForm" novalidate>
+      <h2>Complete your order</h2>
+      <label>Full name <input type="text" id="custName" autocomplete="name"></label>
+      <label>Phone number <input type="tel" id="custPhone" autocomplete="tel"></label>
+      <div class="pay-box" id="payBox"></div>
+      <p class="pay-error" id="payError" role="alert"></p>
+      <div class="pay-actions">
+        <button type="button" class="ghost" id="payCancel">Cancel</button>
+        <button type="submit" id="payConfirm">I've made the payment</button>
+      </div>
+    </form>
+    <div id="paySuccess" hidden>
+      <h2>Order received</h2>
+      <p id="successMsg"></p>
+      <div class="pay-actions">
+        <a id="waBtn" class="wa-btn" href="#" target="_blank" rel="noopener" hidden>Send receipt on WhatsApp</a>
+        <button type="button" id="payClose">Close</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>

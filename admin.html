@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Store Admin</title>
+  <link rel="stylesheet" href="admin.css">
+  <!-- Send visitors who are not logged in to the login page -->
+  <script>if (sessionStorage.getItem("adminAuth") !== "yes") location.replace("login.html");</script>
+</head>
+<body>
+
+  <!-- APP -->
+  <div class="layout" id="app">
+    <aside class="sidebar">
+      <h2>My Store</h2>
+      <nav id="tabs">
+        <button data-view="dashboard" class="active">Dashboard</button>
+        <button data-view="products">Products</button>
+        <button data-view="orders">Orders</button>
+        <button data-view="settings">Payment settings</button>
+      </nav>
+      <a href="index.html" class="side-link">View store &rarr;</a>
+      <button id="logout" class="side-link">Log out</button>
+    </aside>
+
+    <main>
+      <!-- Dashboard -->
+      <section class="view" id="view-dashboard">
+        <h1>Dashboard</h1>
+        <div class="stats" id="stats"></div>
+        <h3>Recent orders</h3>
+        <div class="table-wrap"><table id="recentTable"></table></div>
+      </section>
+
+      <!-- Products -->
+      <section class="view" id="view-products" hidden>
+        <div class="bar">
+          <h1>Products</h1>
+          <div class="bar-right">
+            <input type="search" id="productSearch" placeholder="Search products...">
+            <button class="btn" id="addProduct">+ Add product</button>
+          </div>
+        </div>
+        <div class="table-wrap"><table id="productTable"></table></div>
+      </section>
+
+      <!-- Orders -->
+      <section class="view" id="view-orders" hidden>
+        <div class="bar">
+          <h1>Orders</h1>
+          <div class="bar-right">
+            <select id="statusFilter">
+              <option value="All">All statuses</option>
+              <option value="Unpaid">Awaiting payment</option>
+              <option>Pending</option><option>Processing</option><option>Delivered</option><option>Cancelled</option>
+            </select>
+            <button class="btn btn-ghost" id="sampleOrders">Add sample orders</button>
+            <button class="btn btn-danger" id="clearOrders">Delete all orders</button>
+          </div>
+        </div>
+        <div class="table-wrap"><table id="orderTable"></table></div>
+      </section>
+
+      <!-- Payment settings -->
+      <section class="view" id="view-settings" hidden>
+        <h1>Payment settings</h1>
+        <p class="muted">These bank details are shown to customers at checkout. Only enter an account you are happy to show publicly.</p>
+        <form id="settingsForm" class="settings-form" novalidate>
+          <label>Bank name <input type="text" id="sBank"></label>
+          <label>Account name <input type="text" id="sName"></label>
+          <label>Account number <input type="text" id="sNumber" inputmode="numeric"></label>
+          <label>WhatsApp number (optional) <input type="text" id="sWhatsapp" inputmode="tel" placeholder="e.g. 2348012345678"></label>
+          <small class="muted">Use the country code, with no + and no leading 0. Customers are sent here after they click "I've made the payment".</small>
+          <label>Payment note (optional) <input type="text" id="sNote" placeholder="e.g. Send your payment receipt on WhatsApp"></label>
+          <button class="btn" type="submit">Save</button>
+          <p id="settingsMsg" role="status"></p>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <!-- Product form dialog -->
+  <dialog id="productDialog">
+    <form id="productForm" novalidate>
+      <h2 id="dialogTitle">Add product</h2>
+      <input type="hidden" id="pId">
+      <label>Name <input type="text" id="pName"></label>
+      <div class="row">
+        <label>Price (₦) <input type="number" id="pPrice" step="0.01" min="0"></label>
+        <label>Stock <input type="number" id="pStock" step="1" min="0"></label>
+      </div>
+      <label>Category <input type="text" id="pCategory" list="cats"></label>
+      <div class="image-field">
+        <img id="imgPreview" class="preview" alt="Image preview">
+        <div class="image-controls">
+          <label>Product image <input type="file" id="pFile" accept="image/*"></label>
+          <label>or image URL / path <input type="text" id="pUrl" placeholder="images/sneakers.jpg"></label>
+          <button type="button" class="btn btn-ghost btn-sm" id="removeImg">Remove image</button>
+        </div>
+      </div>
+      <datalist id="cats"></datalist>
+      <p class="error" id="formErr"></p>
+      <div class="actions">
+        <button type="button" class="btn btn-ghost" id="cancelDialog">Cancel</button>
+        <button type="submit" class="btn">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="admin.js"></script>
+</body>
+</html>
